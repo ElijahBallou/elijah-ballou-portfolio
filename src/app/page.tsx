@@ -25,7 +25,6 @@ const EMAIL = "elbal1@morgan.edu";
 
 type Publication = {
   year: string;
-  firstOnlineYear?: string;
   topic: string;
   authors: string;
   title: string;
@@ -102,8 +101,7 @@ const publications: Publication[] = [
     doi: "https://doi.org/10.1109/BICE60192.2024.00021",
   },
   {
-    year: "2024",
-    firstOnlineYear: "2023",
+    year: "2023",
     topic: "Virtual reality · Mental health",
     authors: "Meekins, S., Ballou, E., & Mack, N. A.",
     title:
@@ -456,7 +454,7 @@ export default function Home() {
   const [publicationQuery, setPublicationQuery] = useState("");
   const query = publicationQuery.trim().toLowerCase();
   const visiblePublications = publications.filter((pub) =>
-    [pub.title, pub.authors, pub.topic, pub.year, pub.firstOnlineYear, ...pub.source]
+    [pub.title, pub.authors, pub.topic, pub.year, ...pub.source]
       .join(" ")
       .toLowerCase()
       .includes(query),
@@ -713,7 +711,7 @@ export default function Home() {
               {visiblePublications.map((pub) => (
                 <li key={pub.doi} className={styles.pubItem}>
                   <div className={styles.pubMeta}>
-                    <span className={styles.pubYear}>{pub.firstOnlineYear ?? pub.year}</span>
+                    <span className={styles.pubYear}>{pub.year}</span>
                     <span className={styles.pubTopic}>{pub.topic}</span>
                   </div>
                   <p className={styles.reference}>
