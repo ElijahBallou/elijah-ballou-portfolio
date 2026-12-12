@@ -301,10 +301,17 @@ function ProjectText({
 function MindMasteryVisual() {
   // Four EEG channels named after the Muse 2 electrode sites.
   const channels = ["TP9", "AF7", "AF8", "TP10"];
+  const [blinkCount, setBlinkCount] = useState(0);
   return (
-    <div className={styles.eegVisual} aria-hidden="true">
+    <div className={styles.eegVisual}>
+      <div className={styles.demoHeader}>
+        <span>Simulated EEG</span>
+        <button type="button" onClick={() => setBlinkCount((count) => count + 1)}>
+          Simulate blink
+        </button>
+      </div>
       {channels.map((channel, index) => (
-        <div className={styles.eegChannel} key={channel}>
+        <div className={styles.eegChannel} key={channel} aria-hidden="true">
           <span>{channel}</span>
           <svg viewBox="0 0 400 40" preserveAspectRatio="none">
             <path
@@ -314,8 +321,11 @@ function MindMasteryVisual() {
           </svg>
         </div>
       ))}
-      <p className={styles.eegReadout}>
-        Blink detected <span>→ jump</span>
+      <div className={styles.jumpTrack} aria-hidden="true">
+        <span key={blinkCount} className={blinkCount ? styles.jumpActive : undefined} />
+      </div>
+      <p className={styles.eegReadout} role="status">
+        {blinkCount ? `Blink detected → Jump ${blinkCount}` : "Waiting for blink input"}
       </p>
     </div>
   );
@@ -340,6 +350,7 @@ function buildTrace(seed: number) {
 
 function NightLightVisual() {
   const ref = useRef<HTMLDivElement>(null);
+  const [lightOn, setLightOn] = useState(false);
 
   const move = (event: ReactPointerEvent<HTMLDivElement>) => {
     const element = ref.current;
@@ -354,9 +365,8 @@ function NightLightVisual() {
       ref={ref}
       className={styles.nightVisual}
       onPointerMove={move}
-      aria-hidden="true"
     >
-      <div className={styles.nightScene}>
+      <div className={styles.nightScene} aria-hidden="true">
         <span className={styles.nightDoor} />
         <span className={styles.nightEyes}>
           <i />
@@ -364,8 +374,24 @@ function NightLightVisual() {
         </span>
         <span className={styles.nightFloor} />
       </div>
-      <div className={styles.nightDark} />
-      <p className={styles.nightHint}>Move your light</p>
+      <div className={styles.nightDark} data-light={lightOn} aria-hidden="true" />
+      <div className={styles.demoHeader}>
+        <span>Flashlight demo</span>
+        <button
+          type="button"
+          aria-pressed={lightOn}
+          onClick={() => {
+            ref.current?.style.removeProperty("--lx");
+            ref.current?.style.removeProperty("--ly");
+            setLightOn((on) => !on);
+          }}
+        >
+          Flashlight
+        </button>
+      </div>
+      <p className={styles.nightStatus} role="status">
+        {lightOn ? "Flashlight on. Move the pointer to explore." : "Flashlight off."}
+      </p>
     </div>
   );
 }
@@ -378,9 +404,16 @@ const pyproLines = [
 ];
 
 function PyProVisual() {
+  const [showOutput, setShowOutput] = useState(false);
   return (
-    <div className={styles.pyproVisual} aria-hidden="true">
+    <div className={styles.pyproVisual}>
       <div className={styles.pyproWindow}>
+        <div className={styles.demoHeader}>
+          <span>Lesson preview</span>
+          <button type="button" aria-expanded={showOutput} aria-controls="pypro-output" onClick={() => setShowOutput((shown) => !shown)}>
+            {showOutput ? "Reset example" : "Show output"}
+          </button>
+        </div>
         <div className={styles.pyproBar}>
           <i />
           <i />
@@ -398,11 +431,14 @@ function PyProVisual() {
             </span>
           ))}
         </pre>
-        <p className={styles.pyproOutput}>Hi, Maya!</p>
-      </div>
-      <div className={styles.pyproTutor}>
-        <strong>AI tutor</strong>
-        Nice. Now try returning the greeting in all caps.
+        <div id="pypro-output" role="status">
+          {showOutput && (
+            <>
+              <p className={styles.pyproOutput}>Hi, Maya!</p>
+              <p className={styles.tutorFeedback}><strong>Example tutor feedback</strong> Try returning the greeting in all caps.</p>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -438,8 +474,8 @@ export default function Home() {
   }, []);
 
   const navItems = [
-    { href: "#research", label: "Research" },
     { href: "#work", label: "Projects" },
+    { href: "#research", label: "Research" },
     { href: "#publications", label: "Publications" },
     { href: "#about", label: "About" },
     { href: "#contact", label: "Contact" },
@@ -500,7 +536,7 @@ export default function Home() {
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <p className={styles.heroIntro}>
-                Computer Science · Morgan State University
+                Game Development · UI/UX · XR
               </p>
 
               <h1 className={styles.heroTitle}>
@@ -508,10 +544,9 @@ export default function Home() {
               </h1>
 
               <p className={styles.heroLede}>
-                I’m an undergraduate researcher and developer at the{" "}
-                <a href={LAB_URL}>Human-AI eXperience (HAX) Lab</a>. I build
-                and study games, immersive experiences, and AI tutoring tools
-                that expand how people play and learn.
+                I design and build interactive experiences, from Unity games
+                to VR environments and learning interfaces. My work focuses
+                on how controls, feedback, and accessibility shape the experience.
               </p>
 
               <div className={styles.heroActions}>
@@ -547,6 +582,74 @@ export default function Home() {
 
         </section>
 
+        {/* ============ WORK ============ */}
+        <section id="work" className={styles.work} aria-labelledby="work-title">
+          <div className={styles.sectionHead}>
+            <h2 id="work-title" className={styles.sectionTitle}>
+              Selected work
+            </h2>
+            <p className={styles.sectionLede}>
+              Explore a controller-free game, a horror lighting interaction, and a Python lesson interface.
+            </p>
+          </div>
+
+          <article id="mind-mastery" className={`${styles.room} ${styles.roomMind}`}>
+            <MindMasteryVisual />
+            <ProjectText
+              kicker="Brain-computer interface game"
+              title="Mind Mastery"
+              role="Co-lead developer"
+              tags={["Unity", "C#", "Python", "Muse 2 EEG", "Accessibility"]}
+              link={{
+                href: "https://doi.org/10.54941/ahfe1006255",
+                label: "Read the AHFE 2025 paper",
+              }}
+            >
+              I co-led development on a Unity game that uses a Muse 2 EEG
+              headset as an alternative to handheld controllers. The preview
+              shows how a detected blink can trigger an in-game jump.
+            </ProjectText>
+          </article>
+
+          <article className={`${styles.room} ${styles.roomNight}`}>
+            <ProjectText
+              kicker="First-person horror game"
+              title="Night Light"
+              role="Lead developer"
+              tags={["Unity", "Enemy AI", "Spatial audio", "Controller input"]}
+            >
+              I lead development on a first-person survival horror game
+              that uses limited visibility and spatial audio to build tension.
+              Try the flashlight to see how lighting guides the player’s attention.
+            </ProjectText>
+            <NightLightVisual />
+          </article>
+
+          <article id="pypro" className={`${styles.room} ${styles.roomPy}`}>
+            <PyProVisual />
+            <ProjectText
+              kicker="AI-supported programming education"
+              title="PyPro"
+              role="Lead author and designer"
+              tags={[
+                "Python",
+                "Conversational AI tutor",
+                "Adaptive learning",
+                "Gamification",
+                "Accessibility",
+              ]}
+              link={{
+                href: "https://doi.org/10.54941/ahfe1006251",
+                label: "Read the AHFE 2025 paper",
+              }}
+            >
+              I led the design and publication of PyPro, a Python learning
+              platform for middle school students. The interface pairs short
+              coding challenges with adaptive practice and conversational feedback.
+            </ProjectText>
+          </article>
+        </section>
+
         <section id="research" className={styles.research} aria-labelledby="research-title">
           <div className={styles.sectionHead}>
             <h2 id="research-title" className={styles.sectionTitle}>Research</h2>
@@ -574,75 +677,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============ WORK ============ */}
-        <section id="work" className={styles.work} aria-labelledby="work-title">
-          <div className={styles.sectionHead}>
-            <h2 id="work-title" className={styles.sectionTitle}>
-              Selected work
-            </h2>
-            <p className={styles.sectionLede}>
-              Research prototypes and games I’ve helped design and develop.
-            </p>
-          </div>
-
-          <article id="mind-mastery" className={`${styles.room} ${styles.roomMind}`}>
-            <MindMasteryVisual />
-            <ProjectText
-              kicker="Brain-computer interface game"
-              title="Mind Mastery"
-              role="Co-lead developer"
-              tags={["Unity", "C#", "Python", "Muse 2 EEG", "Accessibility"]}
-              link={{
-                href: "https://doi.org/10.54941/ahfe1006255",
-                label: "Read the AHFE 2025 paper",
-              }}
-            >
-              A hands-free game that makes play accessible. Built in Unity with
-              the Muse 2 EEG headset, Mind Mastery turns brain activity,
-              intentional blinks, and head movement into real-time controls.
-            </ProjectText>
-          </article>
-
-          <article className={`${styles.room} ${styles.roomNight}`}>
-            <ProjectText
-              kicker="First-person horror game"
-              title="Night Light"
-              role="Lead developer"
-              tags={["Unity", "Enemy AI", "Spatial audio", "Controller input"]}
-            >
-              A survival horror experience built on tension: a monster that
-              tracks the player and adapts, environmental audio that tells you
-              where it is, and a light you can never fully trust.
-            </ProjectText>
-            <NightLightVisual />
-          </article>
-
-          <article id="pypro" className={`${styles.room} ${styles.roomPy}`}>
-            <PyProVisual />
-            <ProjectText
-              kicker="AI-supported programming education"
-              title="PyPro"
-              role="Lead author and designer"
-              tags={[
-                "Python",
-                "Conversational AI tutor",
-                "Adaptive learning",
-                "Gamification",
-                "Accessibility",
-              ]}
-              link={{
-                href: "https://doi.org/10.54941/ahfe1006251",
-                label: "Read the AHFE 2025 paper",
-              }}
-            >
-              A learning platform that teaches middle school students Python
-              through adaptive lesson paths, a conversational AI tutor, and
-              game-style challenges, designed accessibility-first so more
-              students can build confidence in computer science.
-            </ProjectText>
-          </article>
-        </section>
-
         {/* ============ PUBLICATIONS ============ */}
         <section
           id="publications"
@@ -655,9 +689,8 @@ export default function Home() {
                 Publications
               </h2>
               <p className={styles.sectionLede}>
-                Peer-reviewed work in human-computer interaction, brain-computer
-                interfaces, virtual reality, and computing education. Listed
-                newest first, in APA 7th edition format.
+                Peer-reviewed research on human-computer interaction,
+                accessible gaming, immersive systems, and computing education.
               </p>
             </div>
 
@@ -705,7 +738,8 @@ export default function Home() {
               </h2>
               <p className={styles.aboutLead}>
                 I’m a senior computer science major and undergraduate research
-                assistant at Morgan State University. At the HAX Lab, I help build
+                assistant at Morgan State University. At the{" "}
+                <a href={LAB_URL}>HAX Lab</a>, I help build
                 and evaluate interactive systems for learning, accessibility, and health.
               </p>
               <p className={styles.aboutBody}>
@@ -747,8 +781,8 @@ export default function Home() {
               Let&apos;s build what&apos;s next.
             </h2>
             <p className={styles.contactText}>
-              I&apos;m open to research collaborations, internships, and roles
-              in software, XR, game development, and HCI.
+              I&apos;m open to roles, internships, and collaborations in game
+              development, UI/UX, and immersive technology.
             </p>
 
             <div className={styles.contactActions}>

@@ -481,13 +481,12 @@
 /* ----- Night Light: flashlight reveal ----- */
 
 .nightVisual {
-  --lx: 32%;
-  --ly: 48%;
+  --lx: 27%;
+  --ly: 46%;
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 22px;
   overflow: hidden;
-  cursor: none;
   touch-action: pan-y;
   background: #1a1410;
 }
@@ -547,25 +546,11 @@
   pointer-events: none;
 }
 
-.nightHint {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  color: rgba(233, 238, 248, 0.6);
-  font-size: 13px;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.nightVisual:hover .nightHint {
-  opacity: 0;
-}
-
 /* ----- PyPro: live Python lesson ----- */
 
 .pyproVisual {
   position: relative;
-  padding-bottom: 40px;
+  min-width: 0;
 }
 
 .pyproWindow {
@@ -608,7 +593,7 @@
 
 .pyproCode span {
   display: block;
-  white-space: pre;
+  white-space: pre-wrap;
   animation: lineIn 0.5s ease both;
 }
 
@@ -639,34 +624,6 @@
   color: var(--signal-soft);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 14px;
-}
-
-.pyproTutor {
-  position: absolute;
-  right: -8px;
-  bottom: 0;
-  max-width: 260px;
-  padding: 14px 16px;
-  border-radius: 16px 16px 4px 16px;
-  background: var(--signal);
-  color: #fff;
-  font-size: 14px;
-  line-height: 1.45;
-  box-shadow: 0 16px 40px -14px rgba(22, 136, 255, 0.8);
-  transform: translateY(6px);
-  transition: transform 0.35s ease;
-}
-
-.pyproTutor strong {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 12px;
-  font-weight: 700;
-  opacity: 0.85;
-}
-
-.roomPy:hover .pyproTutor {
-  transform: translateY(-4px);
 }
 
 /* =========================================================
@@ -987,11 +944,6 @@
     font-size: 16px;
   }
 
-  .pyproTutor {
-    right: 8px;
-    max-width: 220px;
-  }
-
   .skillList > div {
     grid-template-columns: 1fr;
     gap: 4px;
@@ -1091,4 +1043,110 @@
   margin: 0;
   color: var(--muted-on-paper);
   font-size: 0.875rem;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 75% 45%, transparent 5%, var(--ink) 90%);
+  content: "";
+  pointer-events: none;
+}
+
+.roomMind {
+  background: radial-gradient(ellipse at 15% 50%, #163748, transparent 70%), var(--ink-raised);
+}
+
+.roomNight {
+  background: radial-gradient(ellipse at 75% 50%, #352019, transparent 68%), #070b16;
+}
+
+.roomPy {
+  background: radial-gradient(ellipse at 20% 50%, #252755, transparent 72%), var(--ink-raised);
+}
+
+.demoHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  color: var(--text-on-ink);
+  font-size: 0.875rem;
+}
+
+.demoHeader button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--signal-soft);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text-on-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demoHeader button:hover,
+.demoHeader button[aria-pressed="true"] {
+  background: var(--signal-soft);
+  color: var(--ink);
+}
+
+.jumpTrack {
+  display: flex;
+  height: 44px;
+  align-items: end;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--signal-soft);
+}
+
+.jumpTrack span {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--signal-soft);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 12px #5fe3d266;
+}
+
+.jumpActive {
+  animation: previewJump 0.55s ease-in-out;
+}
+
+@keyframes previewJump {
+  50% { transform: translateY(-29px); }
+}
+
+.nightVisual .demoHeader,
+.nightStatus {
+  position: absolute;
+  inset-inline: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #070b16ef;
+}
+
+.nightVisual .demoHeader {
+  top: 14px;
+}
+
+.nightStatus {
+  bottom: 14px;
+  font-size: 0.875rem;
+}
+
+.nightDark[data-light="false"] {
+  background: #070b16f5;
+}
+
+.pyproWindow .demoHeader {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.tutorFeedback {
+  padding: 0 22px 20px;
+  color: var(--text-on-ink);
+  line-height: 1.5;
 }
