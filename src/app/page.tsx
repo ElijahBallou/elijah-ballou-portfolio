@@ -14,6 +14,7 @@ import styles from "./page.module.css";
 const RESUME_URL = "/documents/Elijah_Ballou_Resume_CV_2026.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/elijah-ballou-a0574914b/";
 const GITHUB_URL = "https://github.com/ElijahBallou";
+const LAB_URL = "https://hax-lab.com/";
 const EMAIL = "elbal1@morgan.edu";
 
 /* ---------------------------------------------------------------
@@ -414,6 +415,14 @@ function PyProVisual() {
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [publicationQuery, setPublicationQuery] = useState("");
+  const query = publicationQuery.trim().toLowerCase();
+  const visiblePublications = publications.filter((pub) =>
+    [pub.title, pub.authors, pub.topic, pub.year, ...pub.source]
+      .join(" ")
+      .toLowerCase()
+      .includes(query),
+  );
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -429,7 +438,8 @@ export default function Home() {
   }, []);
 
   const navItems = [
-    { href: "#work", label: "Work" },
+    { href: "#research", label: "Research" },
+    { href: "#work", label: "Projects" },
     { href: "#publications", label: "Publications" },
     { href: "#about", label: "About" },
     { href: "#contact", label: "Contact" },
@@ -490,28 +500,29 @@ export default function Home() {
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <p className={styles.heroIntro}>
-                Developer and researcher at Morgan State University
+                Computer Science · Morgan State University
               </p>
 
               <h1 className={styles.heroTitle}>
-                I build interfaces you can feel,
-                <span className={styles.heroTitleLine}>
-                  from brain signals to virtual worlds.
-                </span>
+                Elijah Ballou
               </h1>
 
               <p className={styles.heroLede}>
-                I design and study interactive systems across brain-computer
-                interfaces, extended reality, games, and AI for learning, with
-                six peer-reviewed publications in HCI and computing education.
+                I’m an undergraduate researcher and developer at the{" "}
+                <a href={LAB_URL}>Human-AI eXperience (HAX) Lab</a>. I build
+                and study games, immersive experiences, and AI tutoring tools
+                that expand how people play and learn.
               </p>
 
               <div className={styles.heroActions}>
                 <a href="#work" className={styles.buttonPrimary}>
-                  See my work
+                  Explore projects
                 </a>
-                <a href="#publications" className={styles.buttonGhost}>
-                  Read the research
+                <a href={RESUME_URL} className={styles.buttonGhost}>
+                  View CV
+                </a>
+                <a href={`mailto:${EMAIL}`} className={styles.buttonGhost}>
+                  Email me
                 </a>
               </div>
             </div>
@@ -534,13 +545,34 @@ export default function Home() {
             </figure>
           </div>
 
-          <ul className={styles.focusStrip} aria-label="Focus areas">
-            <li>Brain-computer interfaces</li>
-            <li>Extended reality</li>
-            <li>Human-computer interaction</li>
-            <li>Game development</li>
-            <li>AI in education</li>
-          </ul>
+        </section>
+
+        <section id="research" className={styles.research} aria-labelledby="research-title">
+          <div className={styles.sectionHead}>
+            <h2 id="research-title" className={styles.sectionTitle}>Research</h2>
+            <p className={styles.sectionLede}>
+              My work in human-computer interaction explores how input,
+              feedback, and interface design shape who can use interactive
+              systems and what they can learn from them.
+            </p>
+          </div>
+          <div className={styles.researchGrid}>
+            <article>
+              <h3>Accessible gaming</h3>
+              <p>I explore how alternative inputs can make games playable for people who face barriers with handheld controllers.</p>
+              <a href="#mind-mastery">Explore Mind Mastery</a>
+            </article>
+            <article>
+              <h3>Immersive interfaces</h3>
+              <p>I build VR experiences that let people explore health and safety topics through first-person interaction.</p>
+              <a href="#collision-course">Explore Collision Course</a>
+            </article>
+            <article>
+              <h3>AI for learning</h3>
+              <p>I study how conversational tutoring and game-based practice can support beginners learning to program.</p>
+              <a href="#pypro">Explore PyPro</a>
+            </article>
+          </div>
         </section>
 
         {/* ============ WORK ============ */}
@@ -550,12 +582,11 @@ export default function Home() {
               Selected work
             </h2>
             <p className={styles.sectionLede}>
-              Three projects, three kinds of interaction: thinking, surviving,
-              and learning to code. Hover or touch each one to try it.
+              Research prototypes and games I’ve helped design and develop.
             </p>
           </div>
 
-          <article className={`${styles.room} ${styles.roomMind}`}>
+          <article id="mind-mastery" className={`${styles.room} ${styles.roomMind}`}>
             <MindMasteryVisual />
             <ProjectText
               kicker="Brain-computer interface game"
@@ -573,6 +604,23 @@ export default function Home() {
             </ProjectText>
           </article>
 
+          <article id="collision-course" className={styles.featureProject}>
+            <ProjectText
+              kicker="VR concussion education · In development"
+              title="Collision Course"
+              role="VR developer"
+              tags={["Unity", "Meta Quest", "XR interaction"]}
+              link={{
+                href: "https://www.najamack.com/research.html",
+                label: "See the faculty research overview",
+              }}
+            >
+              A first-person football experience for concussion education. I
+              work on gameplay interactions and VR effects that simulate
+              symptoms such as dizziness and blurred vision.
+            </ProjectText>
+          </article>
+
           <article className={`${styles.room} ${styles.roomNight}`}>
             <ProjectText
               kicker="First-person horror game"
@@ -587,7 +635,7 @@ export default function Home() {
             <NightLightVisual />
           </article>
 
-          <article className={`${styles.room} ${styles.roomPy}`}>
+          <article id="pypro" className={`${styles.room} ${styles.roomPy}`}>
             <PyProVisual />
             <ProjectText
               kicker="AI-supported programming education"
@@ -631,8 +679,21 @@ export default function Home() {
               </p>
             </div>
 
+            <div className={styles.publicationSearch}>
+              <label htmlFor="publication-search">Search publications</label>
+              <input
+                id="publication-search"
+                type="search"
+                placeholder="Title, author, venue, topic, or year"
+                value={publicationQuery}
+                onChange={(event) => setPublicationQuery(event.target.value)}
+              />
+              <p role="status">
+                {visiblePublications.length} of {publications.length} publications shown
+              </p>
+            </div>
             <ol className={styles.pubList}>
-              {publications.map((pub) => (
+              {visiblePublications.map((pub) => (
                 <li key={pub.doi} className={styles.pubItem}>
                   <div className={styles.pubMeta}>
                     <span className={styles.pubYear}>{pub.year}</span>
@@ -661,17 +722,14 @@ export default function Home() {
                 About
               </h2>
               <p className={styles.aboutLead}>
-                I&apos;m Elijah Ballou, a computer science developer and
-                researcher. I want technology to disappear into the
-                interaction, so people can focus on what they&apos;re learning,
-                feeling, or exploring.
+                I’m a senior computer science major and undergraduate research
+                assistant at Morgan State University. At the HAX Lab, I help build
+                and evaluate interactive systems for learning, accessibility, and health.
               </p>
               <p className={styles.aboutBody}>
-                My work sits where software engineering meets human-centered
-                research: EEG-driven games, immersive XR, AI tutors, and
-                programs that bring more young people into computing. I also
-                teach and mentor as a teaching assistant for game design and
-                development.
+                I also serve as an undergraduate teaching assistant for
+                Introduction to Game Design and Development, where I help
+                students build and debug Unity projects.
               </p>
             </div>
 

@@ -20,8 +20,8 @@
   --font-ui: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 
-  --gutter: clamp(20px, 4vw, 64px);
-  --max: 1760px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1240px;
 
   min-height: 100vh;
   background: var(--ink);
@@ -196,7 +196,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 120px var(--gutter) 0;
+  padding: 120px var(--gutter) 64px;
   isolation: isolate;
   background:
     radial-gradient(60% 50% at 75% 40%, rgba(22, 136, 255, 0.16), transparent 70%),
@@ -232,19 +232,12 @@
 }
 
 .heroTitle {
-  max-width: 17ch;
+  max-width: 15ch;
   font-size: clamp(42px, 6.4vw, 92px);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-.heroTitleLine {
-  display: block;
-  margin-top: 0.12em;
-  font-weight: 400;
-  color: var(--muted-on-ink);
 }
 
 .heroLede {
@@ -306,27 +299,13 @@
   box-shadow: 0 0 0 4px rgba(95, 227, 210, 0.18);
 }
 
-.focusStrip {
-  width: 100%;
-  max-width: var(--max);
-  margin: 48px auto 0;
-  padding: 22px 0 28px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 32px;
-  list-style: none;
-  border-top: 1px solid var(--ink-line);
-  color: var(--muted-on-ink);
-  font-size: 15px;
-}
-
 /* =========================================================
    Section heads (shared)
 ========================================================= */
 
 .sectionHead {
   max-width: var(--max);
-  margin: 0 auto 40px;
+  margin: 0 auto 56px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
@@ -352,12 +331,12 @@
 ========================================================= */
 
 .work {
-  padding: clamp(64px, 7vw, 104px) var(--gutter);
+  padding: clamp(96px, 12vw, 160px) var(--gutter);
 }
 
 .room {
   max-width: var(--max);
-  margin: 0 auto 20px;
+  margin: 0 auto 28px;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(28px, 4vw, 64px);
@@ -394,7 +373,7 @@
 }
 
 .projectDescription {
-  max-width: 62ch;
+  max-width: 50ch;
   margin-top: 22px;
   font-size: 17px;
   line-height: 1.65;
@@ -505,7 +484,7 @@
   --lx: 32%;
   --ly: 48%;
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border-radius: 22px;
   overflow: hidden;
   cursor: none;
@@ -695,7 +674,7 @@
 ========================================================= */
 
 .publications {
-  padding: clamp(64px, 7vw, 104px) var(--gutter);
+  padding: clamp(96px, 12vw, 150px) var(--gutter);
   background: var(--paper);
   color: var(--text-on-paper);
 }
@@ -710,7 +689,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: end;
-  margin-bottom: 40px;
+  margin-bottom: 56px;
 }
 
 .publications .sectionLede {
@@ -751,7 +730,7 @@
 
 /* APA hanging indent: first line flush, following lines 0.5in */
 .reference {
-  max-width: none;
+  max-width: 78ch;
   padding-left: 2em;
   text-indent: -2em;
   font-family: var(--font-serif);
@@ -781,34 +760,12 @@
   color: var(--signal);
 }
 
-@media (min-width: 1280px) {
-  .pubList {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 56px;
-    border-top: 0;
-  }
-
-  .pubItem {
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 24px;
-    border-top: 1px solid var(--paper-line);
-    border-bottom: 0;
-  }
-
-  .pubList::after {
-    content: "";
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--paper-line);
-  }
-}
-
 /* =========================================================
    About
 ========================================================= */
 
 .about {
-  padding: clamp(64px, 7vw, 104px) var(--gutter);
+  padding: clamp(96px, 12vw, 150px) var(--gutter);
 }
 
 .aboutGrid {
@@ -820,7 +777,7 @@
 }
 
 .aboutLead {
-  max-width: 36ch;
+  max-width: 30ch;
   margin-top: 32px;
   font-size: clamp(22px, 2.3vw, 30px);
   line-height: 1.35;
@@ -863,7 +820,7 @@
 ========================================================= */
 
 .contact {
-  padding: clamp(72px, 8vw, 120px) var(--gutter);
+  padding: clamp(96px, 12vw, 160px) var(--gutter);
   background:
     radial-gradient(50% 70% at 50% 100%, rgba(22, 136, 255, 0.22), transparent 70%),
     var(--ink);
@@ -871,7 +828,7 @@
 }
 
 .contactInner {
-  max-width: 1100px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: center;
 }
@@ -1060,4 +1017,87 @@
   .nightVisual {
     cursor: auto;
   }
+}
+
+.research {
+  padding: clamp(56px, 8vw, 112px) var(--gutter);
+  background: var(--ink-raised);
+}
+
+.researchGrid {
+  display: grid;
+  max-width: var(--max);
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+
+.researchGrid article {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--ink-line);
+  border-radius: 16px;
+  background: var(--ink);
+}
+
+.researchGrid h3 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.researchGrid p {
+  color: var(--muted-on-ink);
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.researchGrid a,
+.heroLede a {
+  color: var(--signal-soft);
+  text-underline-offset: 0.22em;
+}
+
+.featureProject {
+  max-width: var(--max);
+  margin: 0 auto 28px;
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 1px solid var(--ink-line);
+  border-radius: 32px;
+  background: var(--ink-raised);
+}
+
+.research,
+.work article[id] {
+  scroll-margin-top: 88px;
+}
+
+.publicationSearch {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  max-width: 440px;
+}
+
+.publicationSearch label {
+  font-weight: 600;
+}
+
+.publicationSearch input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted-on-paper);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-on-paper);
+  font: inherit;
+}
+
+.publicationSearch input:focus-visible {
+  outline-color: #1256a0;
+}
+
+.publicationSearch p {
+  margin: 0;
+  color: var(--muted-on-paper);
+  font-size: 0.875rem;
 }
