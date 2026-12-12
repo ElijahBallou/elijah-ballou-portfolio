@@ -1056,15 +1056,6 @@
   text-underline-offset: 0.22em;
 }
 
-.featureProject {
-  max-width: var(--max);
-  margin: 0 auto 28px;
-  padding: clamp(24px, 3.4vw, 48px);
-  border: 1px solid var(--ink-line);
-  border-radius: 32px;
-  background: var(--ink-raised);
-}
-
 .research,
 .work article[id] {
   scroll-margin-top: 88px;

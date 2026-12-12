@@ -565,7 +565,6 @@ export default function Home() {
             <article>
               <h3>Immersive interfaces</h3>
               <p>I build VR experiences that let people explore health and safety topics through first-person interaction.</p>
-              <a href="#collision-course">Explore Collision Course</a>
             </article>
             <article>
               <h3>AI for learning</h3>
@@ -601,23 +600,6 @@ export default function Home() {
               A hands-free game that makes play accessible. Built in Unity with
               the Muse 2 EEG headset, Mind Mastery turns brain activity,
               intentional blinks, and head movement into real-time controls.
-            </ProjectText>
-          </article>
-
-          <article id="collision-course" className={styles.featureProject}>
-            <ProjectText
-              kicker="VR concussion education · In development"
-              title="Collision Course"
-              role="VR developer"
-              tags={["Unity", "Meta Quest", "XR interaction"]}
-              link={{
-                href: "https://www.najamack.com/research.html",
-                label: "See the faculty research overview",
-              }}
-            >
-              A first-person football experience for concussion education. I
-              work on gameplay interactions and VR effects that simulate
-              symptoms such as dizziness and blurred vision.
             </ProjectText>
           </article>
 
