@@ -348,6 +348,35 @@ function buildTrace(seed: number) {
   return path;
 }
 
+function HaveAHeartVisual() {
+  const [choice, setChoice] = useState<"shelter" | "wash" | null>(null);
+  return (
+    <div className={styles.heartVisual}>
+      <div className={styles.heartVisualHeading}>
+        <span>Illustrative scenario</span>
+        <span>4:35 PM</span>
+      </div>
+      <h4>Two places to go. Time for one.</h4>
+      <p>The bus is late, and both services close before you can reach them in one trip.</p>
+      <div className={`${styles.demoHeader} ${styles.heartActions}`} role="group" aria-label="Choose where to go first">
+        <button type="button" aria-pressed={choice === "shelter"} onClick={() => setChoice("shelter")}>
+          Reach shelter intake
+        </button>
+        <button type="button" aria-pressed={choice === "wash"} onClick={() => setChoice("wash")}>
+          Use the shower
+        </button>
+      </div>
+      <p className={styles.heartResult} role="status">
+        {choice === "shelter"
+          ? "You make it to intake before it closes, but miss your chance to shower."
+          : choice === "wash"
+            ? "You get to wash, but shelter intake closes before you arrive."
+            : "Choose where to go first."}
+      </p>
+    </div>
+  );
+}
+
 function NightLightVisual() {
   const ref = useRef<HTMLDivElement>(null);
   const [lightOn, setLightOn] = useState(false);
@@ -589,7 +618,7 @@ export default function Home() {
               Selected work
             </h2>
             <p className={styles.sectionLede}>
-              Explore a controller-free game, a horror lighting interaction, and a Python lesson interface.
+              Explore a controller-free game, a horror lighting interaction, a Python lesson interface, and a VR simulation about access to services.
             </p>
           </div>
 
@@ -647,6 +676,21 @@ export default function Home() {
               platform for middle school students. The interface pairs short
               coding challenges with adaptive practice and conversational feedback.
             </ProjectText>
+          </article>
+          <article id="have-a-heart" className={`${styles.room} ${styles.roomNight} ${styles.roomHeart}`}>
+            <ProjectText
+              kicker="Human-centered VR simulation"
+              title="Have a Heart"
+              role="Co-author · VR design and development"
+              tags={["Unity", "Meta Quest 3", "Extended reality", "HCI", "Simulation"]}
+            >
+              I build VR interactions for Have a Heart, a research simulation
+              about how service hours, transportation, and limited resources
+              can shape one person’s experience of housing insecurity.
+              The prototype uses everyday decisions to make those constraints
+              visible without presenting one story as everyone’s experience.
+            </ProjectText>
+            <HaveAHeartVisual />
           </article>
         </section>
 

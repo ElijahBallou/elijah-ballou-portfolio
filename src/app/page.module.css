@@ -1150,3 +1150,50 @@
   color: var(--text-on-ink);
   line-height: 1.5;
 }
+
+.roomHeart {
+  background: radial-gradient(ellipse at 76% 48%, #302838, transparent 69%), var(--ink-raised);
+}
+
+.heartVisual {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--ink-line);
+  border-radius: 22px;
+  background: #151626;
+  color: var(--text-on-ink);
+}
+
+.heartVisualHeading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+  color: #efd5ac;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.heartVisual h4 {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 2.25vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.heartVisual p {
+  margin: 0;
+  color: #cdd6e8;
+  line-height: 1.55;
+}
+
+.heartActions {
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+.heartResult {
+  min-height: 3.1em;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink-line);
+}
