@@ -684,10 +684,10 @@ export default function Home() {
             <ProjectText
               kicker="Human-centered VR simulation"
               title="Have a Heart"
-              role="Co-author · VR design and development"
+              role="Sole developer · Research co-author"
               tags={["Unity", "Meta Quest 3", "Extended reality", "HCI", "Simulation"]}
             >
-              I build VR interactions for Have a Heart, a research simulation
+              I’m the sole developer of Have a Heart, a VR research simulation
               about how service hours, transportation, and limited resources
               can shape one person’s experience of housing insecurity.
               The prototype uses everyday decisions to make those constraints
