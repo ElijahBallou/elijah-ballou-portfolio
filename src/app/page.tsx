@@ -405,7 +405,7 @@ function NightLightVisual() {
       </div>
       <div className={styles.nightDark} data-light={lightOn} aria-hidden="true" />
       <div className={styles.demoHeader}>
-        <span>Flashlight demo</span>
+        <span>Flashlight preview</span>
         <button
           type="button"
           aria-pressed={lightOn}
@@ -640,16 +640,19 @@ export default function Home() {
             </ProjectText>
           </article>
 
-          <article className={`${styles.room} ${styles.roomNight}`}>
+          <article id="night-light" className={`${styles.room} ${styles.roomNight}`}>
             <ProjectText
-              kicker="First-person horror game"
+              kicker="First-person survival horror"
               title="Night Light"
               role="Lead developer"
               tags={["Unity", "Enemy AI", "Spatial audio", "Controller input"]}
             >
-              I lead development on a first-person survival horror game
-              that uses limited visibility and spatial audio to build tension.
-              Try the flashlight to see how lighting guides the player’s attention.
+              <strong>Something moves just outside the beam.</strong> You hear
+              it before you see it, and looking toward the sound means turning
+              your back on everything else. I lead development in Unity, using
+              limited visibility and spatial audio to make that choice feel
+              dangerous. Try the flashlight preview and see how much the light
+              leaves hidden.
             </ProjectText>
             <NightLightVisual />
           </article>
